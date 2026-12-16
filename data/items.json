@@ -1,4 +1,27 @@
 {
   "title": "Marcels Wunschliste",
-  "items": []
+  "items": [
+    {
+      "id": "olend-brooklyn",
+      "title": "Olend Brooklyn Bag",
+      "url": "https://www.olend.net/collections/shoulder-bags/products/brooklyn-bag",
+      "shop": "Olend",
+      "variant": "Black",
+      "desc": "Schultertasche aus wasserabweisendem veganem Leder, 39 × 24 × 18 cm, Platz für Laptops bis 14 Zoll.",
+      "img": "olend-brooklyn.jpg",
+      "prio": 2,
+      "price": 120.0,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797408097373,
+      "checked": 1797408097373,
+      "history": [
+        {
+          "t": 1797408097373,
+          "p": 120.0,
+          "src": "https://www.olend.net/products/brooklyn-bag"
+        }
+      ]
+    }
+  ]
 }
