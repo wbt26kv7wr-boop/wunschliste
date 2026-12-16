@@ -49,10 +49,6 @@ header.has-tabs{padding-bottom:0}header.has-tabs .rail{display:none}
         <h1 id="ttl">Wunschliste</h1>
         <p id="sub">Wird geladen …</p>
       </div>
-      <div class="owner" id="ownerBar" hidden>
-        <button class="btn solid" id="addBtn">Wunsch hinzufügen</button>
-        <button class="btn" id="logoutBtn">Abmelden</button>
-      </div>
     </div>
     <nav class="tabs" id="tabs" hidden aria-label="Bereiche">
       <a href="#liste" data-v="liste">Wunschliste</a>
@@ -177,105 +173,32 @@ select,.inp{min-height:44px;font-size:16px;border:1.5px solid var(--line);border
         <h2>Preisverlauf</h2>
         <p class="note" id="lastCheck">Noch nicht geprüft.</p>
       </div>
-      <button class="btn red" id="checkAll">Alle Preise jetzt prüfen</button>
     </div>
     <p class="note" id="tkStatus" role="status"></p>
     <div class="trk" id="trk"></div>
-    <p class="note" style="margin-top:18px">Jeden Morgen sucht Claude die Preise im Web und trägt sie ein. Der rote Knopf liest die Preise sofort direkt von den Produktseiten. Das klappt nicht bei jedem Shop, manche sperren solche Abfragen. Prüf den Preis vor dem Kauf auf der Produktseite.</p>
+    <p class="note" style="margin-top:18px">Claude sucht die Preise jeden Morgen im Web und trägt sie hier ein. Maßgeblich ist der Preis im Shop.</p>
   </div>
 </section>
 
-<style>
-dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100% - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(12,14,40,.55)}
-.dh{background:var(--blue);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.dh h2{font-size:24px}
-.dh button{background:none;border:0;color:#fff;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
-.db{padding:20px 22px;display:grid;gap:14px}
-.db label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
-.db .inp,.db select,.db textarea{width:100%;color:var(--ink)}
-.db textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:10px 12px;min-height:72px;font-size:16px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
-.urlrow{display:flex;gap:8px;flex-wrap:wrap}.urlrow .inp{flex:1 1 260px}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;gap:14px;align-items:center;cursor:pointer}
-.drop.on{border-color:var(--blue)}
-.drop .pv{width:80px;height:80px;border-radius:8px;background:var(--tag);overflow:hidden;flex:none;display:grid;place-items:center;font-size:12px;color:var(--mut)}
-.drop .pv img{width:100%;height:100%;object-fit:contain;background:#fff}
-.df{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:0 22px 22px}
-.df .btn{border-color:var(--ink)}
-.df .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.warn{color:var(--red);font-size:14px;margin:0}
-</style>
-<dialog id="dlg" aria-labelledby="dlgT">
-  <form id="frm" method="dialog">
-    <div class="dh"><h2 id="dlgT">Wunsch hinzufügen</h2><button type="button" id="dlgX" aria-label="Schließen">×</button></div>
-    <div class="db">
-      <label>Link zum Produkt (leer lassen für einen eigenen Wunsch)
-        <span class="urlrow"><input class="inp" id="fUrl" type="url" inputmode="url" placeholder="https://www.amazon.de/…"><button type="button" class="btn" id="fetchBtn">Daten suchen</button></span>
-      </label>
-      <p class="note" id="fetchNote" role="status"></p>
-      <label>Titel<input class="inp" id="fTitle" required maxlength="140"></label>
-      <div class="two">
-        <label>Shop<input class="inp" id="fShop" maxlength="40" placeholder="z. B. Amazon"></label>
-        <label>Preis in €<input class="inp num" id="fPrice" inputmode="decimal" placeholder="0,00"></label>
-        <label>Wunschpreis in €<input class="inp num" id="fTarget" inputmode="decimal" placeholder="optional"></label>
-      </div>
-      <div class="two">
-        <label>Wie wichtig?<select id="fPrio"><option value="1">Herzenswunsch</option><option value="2" selected>Würde mich freuen</option><option value="3">Kleinigkeit</option></select></label>
-        <label>Variante, Größe, Farbe<input class="inp" id="fVar" maxlength="80" placeholder="optional"></label>
-      </div>
-      <label>Beschreibung<textarea id="fDesc" maxlength="400"></textarea></label>
-      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Bild auswählen">
-        <div class="pv" id="pv">kein Bild</div>
-        <div><b>Bild hinzufügen</b><br><span class="note">Hierher ziehen, einfügen oder klicken. Ohne eigenes Bild übernimmt die Seite das Shop-Bild, wenn sie eins findet.</span></div>
-        <input type="file" id="fImg" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-      </div>
-      <p class="warn" id="fErr" role="alert"></p>
-    </div>
-    <div class="df">
-      <span><button type="button" class="lnk" id="delBtn" hidden>Wunsch löschen</button></span>
-      <span style="display:flex;gap:8px"><button type="button" class="btn" id="cancel">Abbrechen</button><button class="btn solid" id="saveBtn">Speichern</button></span>
-    </div>
-  </form>
-</dialog>
 
 
 <style>
 footer{border-top:1.5px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mut)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
-<footer><div class="wrap"><span id="foot">Preise ohne Gewähr. Maßgeblich ist der Preis im Shop.</span><button class="lnk" id="loginLink">Anmelden</button></div></footer>
+<footer><div class="wrap"><span id="foot">Preise ohne Gewähr. Maßgeblich ist der Preis im Shop.</span><a href="#tracker" style="color:inherit">Preisverlauf</a></div></footer>
 
-<dialog id="loginDlg" aria-labelledby="lgT">
-  <form id="loginFrm">
-    <div class="dh"><h2 id="lgT">Anmelden</h2><button type="button" id="lgX" aria-label="Schließen">×</button></div>
-    <div class="db">
-      <label>Passwort<input class="inp" id="pw" type="password" autocomplete="current-password" required></label>
-      <p class="warn" id="lgErr" role="alert"></p>
-    </div>
-    <div class="df"><span></span><button class="btn solid" id="lgBtn">Anmelden</button></div>
-  </form>
-</dialog>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=(n,c='EUR')=>{try{return new Intl.NumberFormat('de-DE',{style:'currency',currency:c||'EUR'}).format(n)}catch{return n.toFixed(2)+' €'}};
-const pnum=s=>{if(s==null||s==='')return null;if(typeof s==='number')return s;let t=String(s).replace(/[^\d.,]/g,'');const lc=t.lastIndexOf(','),ld=t.lastIndexOf('.');if(lc>ld)t=t.replace(/\./g,'').replace(',','.');else if(ld>lc&&lc>=0)t=t.replace(/,/g,'');const n=parseFloat(t);return isFinite(n)&&n>=0?n:null};
 const dt=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'});
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const imgName=n=>/^[\w-]+\.(jpg|png|webp|gif)$/.test(n||'')?n:'';
 
-let owner=false,items=[],title='',view='grid',sort='neu',shopF='',route='liste',open=null;
+let items=[],title='',view='grid',sort='neu',shopF='',route='liste',open=null;
 try{view=localStorage.getItem('wl.view')||'grid';sort=localStorage.getItem('wl.sort')||'neu'}catch{}
-
-async function api(path,opt={}){
-  const r=await fetch(path,{...opt,credentials:'same-origin',headers:{'x-wunschliste':'1',...(opt.body&&!(opt.body instanceof Blob)?{'content-type':'application/json'}:{}),...(opt.headers||{})}});
-  let j={};try{j=await r.json()}catch{}
-  if(!r.ok){const e=new Error(j.error||'Das hat nicht geklappt.');e.status=r.status;throw e}
-  return j;
-}
-function setData(d){if(!d)return;items=Array.isArray(d.items)?d.items:[];title=d.title||'';render()}
 
 function stats(it){
   const h=(it.history||[]).filter(x=>typeof x.p==='number').sort((a,b)=>a.t-b.t);
@@ -286,33 +209,25 @@ function stats(it){
   const drop=max.p&&cur!=null?Math.max(0,(max.p-cur)/max.p):0;
   return{h,cur,min:min.p,minT:min.t,max:max.p,drop,prev};
 }
-
-/* ---------- Liste ---------- */
 function sorted(){
-  let a=items.filter(i=>!shopF||(i.shop||'Eigener Wunsch')===shopF);
+  const a=items.filter(i=>!shopF||(i.shop||'Eigener Wunsch')===shopF);
   const P=i=>stats(i).cur??Infinity;
   const f={neu:(x,y)=>(y.added||0)-(x.added||0),prio:(x,y)=>(x.prio||2)-(y.prio||2)||(y.added||0)-(x.added||0),auf:(x,y)=>P(x)-P(y),ab:(x,y)=>(stats(y).cur??-1)-(stats(x).cur??-1),drop:(x,y)=>stats(y).drop-stats(x).drop}[sort]||((x,y)=>(y.added||0)-(x.added||0));
   return a.sort(f);
 }
 function pic(it){
   const n=imgName(it.img);
-  if(n)return `<img src="/api/img/${n}" alt="" loading="lazy">`;
-  const w=(it.title||'?').split(/\s+/).slice(0,2).join(' ');
-  return `<div class="ph" aria-hidden="true">${esc(w)}</div>`;
+  if(n)return `<img src="images/${n}" alt="" loading="lazy">`;
+  return `<div class="ph" aria-hidden="true">${esc((it.title||'?').split(/\s+/).slice(0,2).join(' '))}</div>`;
 }
 function renderTags(){
   const el=$('#tags');el.className='tags'+(view==='list'?' list':'');
   const a=sorted();
-  if(!a.length){
-    el.innerHTML=owner?`<div class="empty"><h2>Noch keine Wünsche</h2><p>Füge einen Link aus einem Shop ein oder trage etwas Eigenes ein.</p><button class="btn" style="border-color:var(--ink)" data-add>Ersten Wunsch hinzufügen</button></div>`
-      :`<div class="empty"><h2>Hier hängt noch nichts</h2><p>Die Liste ist noch leer.</p></div>`;
-    return;
-  }
+  if(!a.length){el.innerHTML=`<div class="empty"><h2>Hier hängt noch nichts</h2><p>Die Liste ist noch leer.</p></div>`;return}
   el.innerHTML=a.map((it,i)=>{
     const s=stats(it),u=safeUrl(it.url);
     const dropPct=s.prev!=null&&s.cur!=null&&s.cur<s.prev?Math.round((1-s.cur/s.prev)*100):0;
-    const tilt=((i*37)%7-3)*.8;
-    return `<div class="hang" style="--tilt:${tilt}deg"><article class="tag">
+    return `<div class="hang" style="--tilt:${((i*37)%7-3)*.8}deg"><article class="tag">
       ${dropPct>=3?`<div class="stk" aria-label="Preis um ${dropPct} Prozent gesunken">−${dropPct} %<small>gesenkt</small></div>`:''}
       <div class="pic">${pic(it)}</div>
       <div class="tb"><div class="txt">
@@ -323,7 +238,7 @@ function renderTags(){
         </div>
         <div class="prow">
           <span class="price num">${s.cur!=null?eur(s.cur,it.currency):'<span style="font-size:16px;font-weight:600">Preis offen</span>'}${dropPct>=3?`<span class="was num">${eur(s.prev,it.currency)}</span>`:''}</span>
-          <span class="own">${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:''}${owner?`<button class="lnk go" data-edit="${esc(it.id)}">Bearbeiten</button>`:''}</span>
+          ${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:''}
         </div>
       </div>
     </article></div>`}).join('');
@@ -334,23 +249,17 @@ function renderShops(){
   $('#shops').innerHTML=set.length>1?['',...set].map(s=>`<button class="chip" aria-pressed="${s===shopF}" data-shop="${esc(s)}">${s?esc(s):'Alle Shops'}</button>`).join(''):'';
 }
 function renderHead(){
-  const t=title||'Wunschliste';
-  $('#ttl').textContent=t;document.title=t;
+  const t=title||'Wunschliste';$('#ttl').textContent=t;document.title=t;
   const n=items.length,last=Math.max(0,...items.map(i=>i.added||0));
   $('#sub').textContent=n?`${n} ${n===1?'Wunsch':'Wünsche'}, zuletzt ergänzt am ${dt(last)}`:'Noch leer';
-  $('#ownerBar').hidden=!owner;$('#tabs').hidden=!owner;$('#hd').classList.toggle('has-tabs',owner);
-  $('#loginLink').hidden=owner;
 }
-
-/* ---------- Tracker ---------- */
 function spark(h,w,hgt,big){
   if(h.length<2)return `<text x="0" y="${hgt/2+5}" font-size="12" fill="currentColor" opacity=".6">${h.length?'erst ein Messpunkt':'keine Daten'}</text>`;
   const t0=h[0].t,t1=h.at(-1).t||t0+1,ps=h.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps),pad=big?28:4,top=big?14:4,bot=big?26:4;
   const X=t=>pad+(t-t0)/Math.max(1,t1-t0)*(w-pad*2),Y=p=>top+(hi===lo?.5:(hi-p)/(hi-lo))*(hgt-top-bot);
   const d=h.map((x,i)=>(i?'L':'M')+X(x.t).toFixed(1)+' '+Y(x.p).toFixed(1)).join('');
   const mi=h.reduce((a,b)=>b.p<=a.p?b:a);
-  let out=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="${big?2.5:2}" stroke-linejoin="round"/>`;
-  out+=`<circle cx="${X(mi.t)}" cy="${Y(mi.p)}" r="${big?5:3.5}" fill="var(--red)"/>`;
+  let out=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="${big?2.5:2}" stroke-linejoin="round"/><circle cx="${X(mi.t)}" cy="${Y(mi.p)}" r="${big?5:3.5}" fill="var(--red)"/>`;
   if(big){
     out+=h.map(x=>`<circle cx="${X(x.t)}" cy="${Y(x.p)}" r="2.5" fill="var(--blue)"/>`).join('');
     out+=`<text x="${X(mi.t)}" y="${Y(mi.p)+18}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">${esc(eur(mi.p))}</text>`;
@@ -378,7 +287,7 @@ function renderTracker(){
   $('#lastCheck').textContent=lc?`Zuletzt geprüft am ${dt(lc)} um ${new Date(lc).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr.`:'Noch nicht geprüft.';
   const order=[...tr].sort((a,b)=>(verdict(b,stats(b))[1]==='hot')-(verdict(a,stats(a))[1]==='hot')||stats(b).drop-stats(a).drop);
   $('#trk').innerHTML=order.length?order.map(it=>{
-    const s=stats(it),[v,c]=verdict(it,s);
+    const s=stats(it),[v,c]=verdict(it,s),u=safeUrl(it.url);
     return `<div class="tr">
       <div class="th">${pic(it)}</div>
       <div><h3>${esc(it.title)}</h3><div class="shop"><b>${esc(it.shop||'')}</b></div></div>
@@ -386,10 +295,9 @@ function renderTracker(){
       <div class="cell"><small>Aktuell</small><b class="num">${s.cur!=null?eur(s.cur):'–'}</b></div>
       <div class="cell hide"><small>Tiefstpreis</small><b class="num">${s.min!=null?eur(s.min):'–'}</b>${s.minT?`<small>${esc(dt(s.minT))}</small>`:''}</div>
       <div class="cell hide"><small>Wunschpreis</small><b class="num">${it.target!=null?eur(it.target):'–'}</b></div>
-      <div><div class="st ${c}">${esc(v)}</div><div class="acts"><button class="lnk" data-chk="${esc(it.id)}">Jetzt prüfen</button><button class="lnk" data-open="${esc(it.id)}" aria-expanded="${open===it.id}">${open===it.id?'Schließen':'Verlauf'}</button></div></div>
-      ${open===it.id?`<div class="det"><svg data-big="${esc(it.id)}" role="img" aria-label="Preisverlauf groß"></svg>
-        <form data-man="${esc(it.id)}"><label>Preis selbst eintragen<input class="inp num" name="p" inputmode="decimal" placeholder="0,00"></label><label>Wunschpreis<input class="inp num" name="t" inputmode="decimal" value="${it.target!=null?esc(String(it.target).replace('.',',')):''}"></label><button class="btn">Speichern</button>${safeUrl(it.url)?`<a class="go" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:''}</form></div>`:''}
-    </div>`}).join(''):`<div class="empty" style="margin-top:16px"><h2>Nichts zu verfolgen</h2><p>Der Tracker zeigt alle Wünsche mit Shop-Link.</p></div>`;
+      <div><div class="st ${c}">${esc(v)}</div><div class="acts"><button class="lnk" data-open="${esc(it.id)}" aria-expanded="${open===it.id}">${open===it.id?'Schließen':'Verlauf'}</button>${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:''}</div></div>
+      ${open===it.id?`<div class="det"><svg data-big="${esc(it.id)}" role="img" aria-label="Preisverlauf groß"></svg></div>`:''}
+    </div>`}).join(''):`<div class="empty" style="margin-top:16px"><h2>Nichts zu verfolgen</h2><p>Der Verlauf zeigt alle Wünsche mit Shop-Link.</p></div>`;
   drawSparks();
 }
 const ro=new ResizeObserver(()=>drawSparks());
@@ -401,133 +309,27 @@ function drawSparks(){
     if(!svg._o){svg._o=1;ro.observe(svg)}
   });
 }
-
 function render(){
   renderHead();
-  const tk=owner&&route==='tracker';
-  $('#vListe').hidden=tk;$('#vTracker').hidden=!tk;
+  const tk=route==='tracker';
+  $('#vListe').hidden=tk;$('#vTracker').hidden=!tk;$('#tabs').hidden=!tk;$('#hd').classList.toggle('has-tabs',tk);
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(tk?'tracker':'liste')));
   if(tk)renderTracker();else{renderShops();renderTags()}
   $('#sort').value=sort;$('#vGrid').setAttribute('aria-pressed',view==='grid');$('#vList').setAttribute('aria-pressed',view==='list');
 }
-
-/* ---------- Preise prüfen ---------- */
-let checking=false;
-async function checkItems(list){
-  if(checking)return;checking=true;$('#checkAll').disabled=true;
-  const st=$('#tkStatus');let ok=0,miss=0;
-  for(let i=0;i<list.length;i++){
-    st.textContent=`Prüfe Preise … ${i+1} von ${list.length}: ${list[i].title}`;
-    try{const r=await api('/api/lookup?save=1&id='+encodeURIComponent(list[i].id));setData(r);r.message?miss++:ok++}catch{miss++}
-  }
-  st.textContent=`Fertig: ${ok} ${ok===1?'Preis':'Preise'} gefunden${miss?`, bei ${miss} kein Preis auf der Shop-Seite. Die nächste tägliche Suche versucht es erneut.`:'.'}`;
-  checking=false;$('#checkAll').disabled=false;
-}
-
-/* ---------- Dialog Wunsch ---------- */
-const dlg=$('#dlg');let editId=null,imgFile=null,imgId=null,shopImg='';
-function openDlg(it){
-  editId=it?.id||null;imgFile=null;imgId=imgName(it?.img)||null;shopImg='';
-  $('#dlgT').textContent=it?'Wunsch bearbeiten':'Wunsch hinzufügen';
-  $('#fUrl').value=it?.url||'';$('#fTitle').value=it?.title||'';$('#fShop').value=it?.shop||'';
-  const s=it?stats(it):{};$('#fPrice').value=it&&s.cur!=null?String(s.cur).replace('.',','):'';
-  $('#fTarget').value=it?.target!=null?String(it.target).replace('.',','):'';$('#fPrio').value=String(it?.prio||2);
-  $('#fVar').value=it?.variant||'';$('#fDesc').value=it?.desc||'';$('#fErr').textContent='';$('#fetchNote').textContent='';
-  $('#pv').innerHTML=imgId?`<img src="/api/img/${imgId}" alt="">`:'kein Bild';
-  $('#delBtn').hidden=!it;$('#delBtn').textContent='Wunsch löschen';$('#delBtn').dataset.arm='';
-  dlg.showModal();
-}
-function setImg(f){
-  if(!f||!/^image\/(png|jpeg|webp|gif)$/.test(f.type)){$('#fErr').textContent='Nur JPG, PNG, WebP oder GIF.';return}
-  if(f.size>5e6){$('#fErr').textContent='Das Bild ist größer als 5 MB. Nimm eine kleinere Datei.';return}
-  imgFile=f;shopImg='';$('#pv').innerHTML=`<img src="${URL.createObjectURL(f)}" alt="">`;
-}
-$('#drop').addEventListener('click',()=>$('#fImg').click());
-$('#drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#fImg').click()}});
-$('#fImg').addEventListener('change',e=>setImg(e.target.files[0]));
-$('#drop').addEventListener('dragover',e=>{e.preventDefault();$('#drop').classList.add('on')});
-$('#drop').addEventListener('dragleave',()=>$('#drop').classList.remove('on'));
-$('#drop').addEventListener('drop',e=>{e.preventDefault();$('#drop').classList.remove('on');setImg(e.dataTransfer.files[0])});
-dlg.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();setImg(f)}});
-$('#dlgX').onclick=$('#cancel').onclick=()=>dlg.close();
-$('#fetchBtn').onclick=async()=>{
-  const u=safeUrl($('#fUrl').value.trim());const n=$('#fetchNote');
-  if(!u){n.textContent='Füge zuerst einen Link ein, der mit https:// beginnt.';return}
-  const b=$('#fetchBtn');b.disabled=true;n.textContent='Lese die Produktseite …';
-  try{
-    const r=await api('/api/lookup?url='+encodeURIComponent(u));
-    if(r.title&&!$('#fTitle').value)$('#fTitle').value=r.title;
-    if(r.shop&&!$('#fShop').value)$('#fShop').value=r.shop;
-    if(r.price!=null&&!$('#fPrice').value)$('#fPrice').value=String(r.price).replace('.',',');
-    if(r.description&&!$('#fDesc').value)$('#fDesc').value=r.description;
-    if(r.image&&!imgFile&&!imgId){shopImg=r.image;$('#pv').textContent='Shop-Bild wird beim Speichern übernommen'}
-    n.textContent=r.blocked?'Der Shop hat die Abfrage blockiert. Trag die Daten selbst ein.':r.price!=null?'Gefunden. Prüf die Angaben kurz, bevor du speicherst.':'Kein Preis auf der Seite gefunden. Trag ihn selbst ein oder lass ihn offen.';
-  }catch(e){n.textContent=e.message}
-  b.disabled=false;
-};
-$('#delBtn').onclick=async()=>{
-  const b=$('#delBtn');
-  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Wirklich löschen? Noch mal klicken.';return}
-  try{setData(await api('/api/items?id='+encodeURIComponent(editId),{method:'DELETE'}));dlg.close()}catch(e){$('#fErr').textContent=e.message}
-};
-$('#frm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const t=$('#fTitle').value.trim();if(!t){$('#fErr').textContent='Gib dem Wunsch einen Titel.';return}
-  const url=$('#fUrl').value.trim();if(url&&!safeUrl(url)){$('#fErr').textContent='Der Link muss mit https:// beginnen.';return}
-  const sb=$('#saveBtn');sb.disabled=true;sb.textContent='Speichert …';$('#fErr').textContent='';
-  try{
-    if(imgFile){imgId=(await api('/api/upload',{method:'POST',body:imgFile,headers:{'content-type':imgFile.type}})).img}
-    else if(shopImg){try{imgId=(await api('/api/upload',{method:'POST',body:JSON.stringify({fromUrl:shopImg})})).img}catch{}}
-    const p=$('#fPrice').value.trim();
-    const item={id:editId||undefined,title:t,url,shop:$('#fShop').value.trim(),price:p===''?'':pnum(p),target:pnum($('#fTarget').value),prio:+$('#fPrio').value,variant:$('#fVar').value.trim(),desc:$('#fDesc').value.trim(),img:imgId};
-    setData(await api('/api/items',{method:'POST',body:JSON.stringify({item})}));
-    dlg.close();
-  }catch(err){$('#fErr').textContent=err.status===401?'Deine Anmeldung ist abgelaufen. Melde dich neu an.':err.message}
-  sb.disabled=false;sb.textContent='Speichern';
-});
-
-/* ---------- Login ---------- */
-const lg=$('#loginDlg');
-$('#loginLink').onclick=()=>{$('#lgErr').textContent='';$('#pw').value='';lg.showModal()};
-$('#lgX').onclick=()=>lg.close();
-$('#loginFrm').addEventListener('submit',async e=>{
-  e.preventDefault();const b=$('#lgBtn');b.disabled=true;
-  try{await api('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});owner=true;lg.close();setData(await api('/api/items?fresh=1'))}
-  catch(err){$('#lgErr').textContent=err.message}
-  b.disabled=false;
-});
-$('#logoutBtn').onclick=async()=>{try{await api('/api/login',{method:'DELETE'})}catch{}owner=false;if(location.hash==='#tracker')location.hash='';render()};
-
-/* ---------- Ereignisse ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-edit],[data-add],[data-shop],[data-chk],[data-open]');if(!t)return;
-  if(t.dataset.edit)openDlg(items.find(i=>i.id===t.dataset.edit));
-  else if('add' in t.dataset)openDlg();
-  else if('shop' in t.dataset){shopF=t.dataset.shop;render()}
-  else if(t.dataset.chk){const it=items.find(i=>i.id===t.dataset.chk);if(it?.url)checkItems([it]);else $('#tkStatus').textContent='Dieser Wunsch hat keinen Shop-Link. Trag den Preis im Verlauf selbst ein.'}
-  else if(t.dataset.open){open=open===t.dataset.open?null:t.dataset.open;renderTracker()}
+  const t=e.target.closest('[data-shop],[data-open]');if(!t)return;
+  if('shop' in t.dataset){shopF=t.dataset.shop;render()}
+  else{open=open===t.dataset.open?null:t.dataset.open;renderTracker()}
 });
-document.addEventListener('submit',async e=>{
-  const f=e.target.closest('form[data-man]');if(!f)return;e.preventDefault();
-  const it=items.find(i=>i.id===f.dataset.man);if(!it)return;
-  const p=pnum(f.p.value),tg=pnum(f.t.value);
-  try{setData(await api('/api/items',{method:'POST',body:JSON.stringify({item:{...it,price:p??it.price,point:p!=null,target:tg}})}));$('#tkStatus').textContent='Gespeichert.'}
-  catch(err){$('#tkStatus').textContent=err.message}
-});
-$('#addBtn').onclick=()=>openDlg();
 $('#sort').onchange=e=>{sort=e.target.value;try{localStorage.setItem('wl.sort',sort)}catch{};renderTags()};
 $('#vGrid').onclick=()=>{view='grid';try{localStorage.setItem('wl.view',view)}catch{};render()};
 $('#vList').onclick=()=>{view='list';try{localStorage.setItem('wl.view',view)}catch{};render()};
-$('#checkAll').onclick=()=>{const l=items.filter(i=>safeUrl(i.url));if(!l.length){$('#tkStatus').textContent='Kein Wunsch mit Shop-Link zum Prüfen.';return}checkItems(l)};
-function onHash(){route=location.hash==='#tracker'?'tracker':'liste';render()}
+function onHash(){route=location.hash==='#tracker'?'tracker':'liste';render();if(route==='tracker')scrollTo(0,0)}
 window.addEventListener('hashchange',onHash);
-
-/* ---------- Start ---------- */
 (async()=>{
-  const st=$('#status');
-  try{owner=!!(await api('/api/login')).admin}catch{}
-  try{setData(await api('/api/items'+(owner?'?fresh=1':'')))}
-  catch{st.textContent='Die Liste konnte nicht geladen werden. Lade die Seite neu.';$('#sub').textContent=''}
+  try{const r=await fetch('data/items.json',{cache:'no-cache'});const d=await r.json();items=Array.isArray(d.items)?d.items:[];title=d.title||''}
+  catch{$('#status').textContent='Die Liste konnte nicht geladen werden. Lade die Seite neu.';$('#sub').textContent=''}
   onHash();
 })();
 }
