@@ -68,7 +68,9 @@ header p{margin:10px 0 0;color:var(--mut);font-size:16px}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s ease}
 a.card:hover .pic img{transform:scale(1.03)}
 .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
-.heart .pic{background:var(--tint)}
+.sec{margin:44px 0 0;font-size:15px;font-weight:500;color:var(--mut)}
+.sec+.grid{padding-top:20px}
+.sec:first-child{margin-top:36px}
 .lbl{font-size:13px;color:var(--coral);font-weight:500;display:flex;align-items:center;gap:6px}
 .lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .card h3{margin:0;font-size:17px;font-weight:500;line-height:1.3}
@@ -96,7 +98,7 @@ a.card:hover .pic img{transform:scale(1.03)}
 }
 .empty{grid-column:1/-1;color:var(--mut);padding:40px 0}
 </style>
-    <ul class="grid" id="grid" aria-live="polite"></ul>
+    <div id="grid" aria-live="polite"></div>
   </div>
 </main>
 
@@ -163,10 +165,13 @@ function pic(it){
   return n?`<img src="images/${n}?v=${esc(it.imgv||3)}" alt="" loading="lazy">`:`<span class="ph">Kein Bild</span>`;
 }
 function renderGrid(){
-  const el=$('#grid');el.className='grid'+(view==='list'?' list':'');
-  const a=sorted();
-  if(!a.length){el.innerHTML='<li class="empty">Die Liste ist noch leer.</li>';return}
-  el.innerHTML=a.map(it=>{
+  const el=$('#grid'),cls='grid'+(view==='list'?' list':'');
+  const a=sorted(),hl=a.filter(i=>i.prio==1),rest=a.filter(i=>i.prio!=1);
+  if(!a.length){el.innerHTML='<p class="empty">Die Liste ist noch leer.</p>';return}
+  el.innerHTML=(hl.length?`<h2 class="sec">Highlights</h2><ul class="${cls}">${cards(hl)}</ul><h2 class="sec">Weitere Wünsche</h2>`:'')+`<ul class="${cls}">${cards(rest)}</ul>`;
+}
+function cards(list){
+  return list.map(it=>{
     const s=stats(it),u=safeUrl(it.url),heart=it.prio==1;
     const drop=s.prev!=null&&s.cur!=null&&s.cur<s.prev*.97;
     const tag=u?'a':'div',href=u?` href="${esc(u)}" target="_blank" rel="noopener noreferrer"`:'';
