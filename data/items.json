@@ -22,6 +22,138 @@
           "src": "https://www.olend.net/products/brooklyn-bag"
         }
       ]
+    },
+    {
+      "id": "adidas-dropset",
+      "title": "adidas Dropset Base Trainingsschuh",
+      "url": "https://www.zalando.de/adidas-performance-dropset-base-training-shoes-trainingsschuh-core-blackonixsolar-turbo-ad542a5ic-q12.html",
+      "shop": "Zalando",
+      "variant": "core black / onix / solar turbo",
+      "desc": "Flacher, stabiler Trainingsschuh für Fitness und Krafttraining, herausnehmbare gepolsterte Innensohle.",
+      "img": "adidas-dropset.jpg",
+      "prio": 2,
+      "price": 51.95,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511431230,
+      "checked": 1797511431230,
+      "history": [
+        {
+          "t": 1797511431230,
+          "p": 51.95,
+          "src": "https://www.zalando.de/adidas-performance-dropset-base-training-shoes-trainingsschuh-core-blackonixsolar-turbo-ad542a5ic-q12.html"
+        }
+      ]
+    },
+    {
+      "id": "tnf-rino",
+      "title": "The North Face Rino Handschuh",
+      "url": "https://www.zalando.de/the-north-face-rino-glove-unisex-fingerhandschuh-black-th354a00h-q12.html",
+      "shop": "Zalando",
+      "variant": "Schwarz",
+      "desc": "Warmer Fingerhandschuh aus Stretch-Fleece mit Touchscreen-Fingerspitzen.",
+      "img": "tnf-rino.jpg",
+      "prio": 2,
+      "price": 29.95,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511431231,
+      "checked": 1797511431231,
+      "history": [
+        {
+          "t": 1797511431231,
+          "p": 29.95,
+          "src": "https://www.zalando.de/the-north-face-rino-glove-unisex-fingerhandschuh-black-th354a00h-q12.html"
+        }
+      ]
+    },
+    {
+      "id": "vertere-jacke",
+      "title": "Vertere Berlin Sector Kunstlederjacke",
+      "url": "https://www.zalando.de/vertere-berlin-kunstlederjacke-black-ven21005y-q11.html",
+      "shop": "Zalando",
+      "variant": "Schwarz",
+      "desc": "Unisex-Jacke aus Kunstleder mit Umlegekragen und Reißverschluss, Loose Fit.",
+      "img": "vertere-jacke.jpg",
+      "prio": 2,
+      "price": 170.0,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511431232,
+      "checked": 1797511431232,
+      "history": [
+        {
+          "t": 1797511431232,
+          "p": 170.0,
+          "src": "https://www.zalando.de/vertere-berlin-kunstlederjacke-black-ven21005y-q11.html"
+        }
+      ]
+    },
+    {
+      "id": "evenodd-cap",
+      "title": "Even&Odd Cap",
+      "url": "https://www.zalando.de/evenandodd-cap-dark-red-ev451b0ac-g11.html",
+      "shop": "Zalando",
+      "variant": "Dark red",
+      "desc": "Baseballkappe aus Baumwoll-Denim mit Stickerei, verstellbar.",
+      "img": "evenodd-cap.jpg",
+      "prio": 2,
+      "price": 9.79,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511431233,
+      "checked": 1797511431233,
+      "history": [
+        {
+          "t": 1797511431233,
+          "p": 9.79,
+          "src": "https://www.zalando.de/evenandodd-cap-dark-red-ev451b0ac-g11.html"
+        }
+      ]
+    },
+    {
+      "id": "casio-uhr",
+      "title": "Casio Analoguhr mit Lederarmband",
+      "url": "https://www.zalando.de/casio-uhr-browngold-coloured-c1551m025-a11.html",
+      "shop": "Zalando",
+      "variant": "Braun / Gold",
+      "desc": "Eckige Quarzuhr mit Messinggehäuse, Mineralglas und braunem Lederarmband.",
+      "img": "casio-uhr.jpg",
+      "prio": 2,
+      "price": 47.95,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511431234,
+      "checked": 1797511431234,
+      "history": [
+        {
+          "t": 1797511431234,
+          "p": 47.95,
+          "src": "https://www.zalando.de/casio-uhr-browngold-coloured-c1551m025-a11.html"
+        }
+      ]
+    },
+    {
+      "id": "weekday-hemd",
+      "title": "Weekday Loose Hemd",
+      "url": "https://www.zalando.de/weekday-loose-hemd-beige-dusty-light-web22d050-b11.html",
+      "shop": "Zalando",
+      "variant": "Beige dusty light",
+      "desc": "Kariertes Langarmhemd aus Baumwolle, Loose Fit.",
+      "img": "weekday-hemd.jpg",
+      "prio": 2,
+      "price": 34.5,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511431235,
+      "checked": 1797511431235,
+      "history": [
+        {
+          "t": 1797511431235,
+          "p": 34.5,
+          "src": "https://www.zalando.de/weekday-loose-hemd-beige-dusty-light-web22d050-b11.html"
+        }
+      ]
     }
   ]
 }
