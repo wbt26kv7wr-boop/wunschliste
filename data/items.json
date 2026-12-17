@@ -154,6 +154,50 @@
           "src": "https://www.zalando.de/weekday-loose-hemd-beige-dusty-light-web22d050-b11.html"
         }
       ]
+    },
+    {
+      "id": "casio-gruen",
+      "title": "Casio Uhr mit grünem Zifferblatt",
+      "url": "https://www.zalando.de/casio-unisex-uhr-green-c1554m04y-d11.html",
+      "shop": "Zalando",
+      "variant": "Grün / Edelstahl",
+      "desc": "Analoge Quarzuhr mit Datumsanzeige, Edelstahlgehäuse und -armband, wasserdicht bis 5 ATM.",
+      "img": "casio-gruen.jpg",
+      "prio": 2,
+      "price": 67.95,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511627872,
+      "checked": 1797511627872,
+      "history": [
+        {
+          "t": 1797511627872,
+          "p": 67.95,
+          "src": "https://www.zalando.de/casio-unisex-uhr-green-c1554m04y-d11.html"
+        }
+      ]
+    },
+    {
+      "id": "oakley-masseter",
+      "title": "Oakley Masseter Sonnenbrille",
+      "url": "https://www.zalando.de/oakley-masseter-unisex-sonnenbrille-matte-black-oa344e0e6-q12.html",
+      "shop": "Zalando",
+      "variant": "Matte black, graue Gläser",
+      "desc": "Sportliche Sonnenbrille mit dunkler Tönung (Kategorie 3) und UV-Schutz.",
+      "img": "oakley-masseter.jpg",
+      "prio": 2,
+      "price": 129.95,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511627873,
+      "checked": 1797511627873,
+      "history": [
+        {
+          "t": 1797511627873,
+          "p": 129.95,
+          "src": "https://www.zalando.de/oakley-masseter-unisex-sonnenbrille-matte-black-oa344e0e6-q12.html"
+        }
+      ]
     }
   ]
 }
