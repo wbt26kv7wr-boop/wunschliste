@@ -5,19 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wunschliste</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Wunschliste">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: Ultramarin-Band, Kartonanhänger als Kacheln, Sale-Rot nur für Preissenkungen. Eine Familie (Archivo), Breite als Ausdruck. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0e22);--ink:light-dark(#13152c,#eceefd);--mut:light-dark(#585b72,#a5a9d2);--line:light-dark(#dcd8ca,#30356a);--blue:light-dark(#1d2fd8,#2333c4);--tag:light-dark(#f0e2bf,#232858);--tag2:light-dark(#e6d4a8,#1b2050);--red:#e5222b;--field:light-dark(#fff,#151937)}
+/* Galerie: viel Weißraum, Produkte ohne Rahmen, eine leichte Schrift. Farbe nur für Herzenswünsche. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131313);--ink:light-dark(#1d1d1f,#ededeb);--mut:light-dark(#7a7a7e,#9b9b9f);--line:light-dark(#ececec,#2b2b2d);--pic:light-dark(#fff,#f4f4f2);--coral:light-dark(#cf6253,#e38b7e);--tint:#fbeeeb}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.08;font-stretch:118%}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 .num{font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -26,308 +25,216 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-header{background:var(--blue);color:#fff;padding:28px 0 64px;position:relative}
-header .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(36px,6vw,56px);font-weight:850;letter-spacing:-.01em}
-header p{margin:6px 0 0;color:#d6dbff;font-size:16px}
-.owner{display:flex;gap:8px;flex-wrap:wrap}
-.btn{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;cursor:pointer;font-weight:650}
-.btn.solid{background:#fff;color:#1d2fd8;border-color:#fff}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn:disabled{opacity:.5;cursor:wait}
-.tabs{display:flex;gap:4px;margin-top:28px}
-.tabs a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:650;min-height:44px}
-.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
-/* Band, an dem die Anhänger hängen */
-.rail{height:10px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 26px);opacity:.35;position:absolute;left:0;right:0;bottom:22px}
-header.has-tabs{padding-bottom:0}header.has-tabs .rail{display:none}
+header{padding:clamp(40px,7vw,88px) 0 clamp(20px,3vw,32px)}
+header h1{margin:0;font-weight:300;font-size:clamp(36px,5.6vw,60px);line-height:1.05;letter-spacing:-.025em}
+header p{margin:10px 0 0;color:var(--mut);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+.bar label{color:var(--mut);display:flex;align-items:center;gap:6px}
+.bar select{appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:10px 18px 10px 0;font-size:16px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 4px center,right 0 center;background-size:4px 4px;background-repeat:no-repeat}
+.seg{display:flex;gap:16px}
+.seg button{background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;color:var(--mut);font-size:15px}
+.seg button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.note{font-size:14px;color:var(--mut);margin:12px 0 0}
 </style>
-<header id="hd">
+<header>
   <div class="wrap">
-    <div class="top">
-      <div>
-        <h1 id="ttl">Wunschliste</h1>
-        <p id="sub">Wird geladen …</p>
-      </div>
-    </div>
-    <nav class="tabs" id="tabs" hidden aria-label="Bereiche">
-      <a href="#liste" data-v="liste">Wunschliste</a>
-      <a href="#tracker" data-v="tracker">Preis-Tracker</a>
-    </nav>
+    <h1 id="ttl">Wunschliste</h1>
+    <p id="sub">Wird geladen …</p>
   </div>
-  <div class="rail"></div>
 </header>
 
-<style>
-.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:22px 0 8px}
-.bar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar label{font-size:14px;color:var(--mut)}
-select,.inp{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px}
-.chip{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{min-height:42px;min-width:44px;padding:0 14px;border:0;background:transparent;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.note{font-size:14px;color:var(--mut);margin:4px 0 0}
-.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:15px}
-.banner button{min-height:40px}
-.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font-size:inherit}
-</style>
 <main id="vListe">
   <div class="wrap">
     <div class="bar">
-      <div class="grp">
-        <label for="sort">Sortieren</label>
+      <label for="sort">Sortieren
         <select id="sort">
           <option value="mix">Empfohlen</option>
           <option value="neu">Zuletzt hinzugefügt</option>
-          <option value="prio">Wichtigste zuerst</option>
           <option value="auf">Preis aufsteigend</option>
           <option value="ab">Preis absteigend</option>
-          <option value="drop">Größte Preissenkung</option>
         </select>
-      </div>
-      <div class="grp" id="shops" role="group" aria-label="Shop filtern"></div>
+      </label>
       <div class="seg" role="group" aria-label="Ansicht">
-        <button id="vGrid" aria-pressed="true" title="Kacheln">Kacheln</button>
-        <button id="vList" aria-pressed="false" title="Liste">Liste</button>
+        <button id="vGrid" aria-pressed="true">Kacheln</button>
+        <button id="vList" aria-pressed="false">Liste</button>
       </div>
     </div>
     <p class="note" id="status" role="status"></p>
 
 <style>
-.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:44px 22px;padding:38px 0 72px}
-.tag{position:relative;background:var(--tag);border-radius:14px;clip-path:polygon(22% 0,78% 0,100% 9%,100% 100%,0 100%,0 9%);display:flex;flex-direction:column;padding-top:34px;filter:drop-shadow(0 1px 0 var(--tag2))}
-.hang{position:relative}
-.hang::before{content:"";position:absolute;left:50%;top:-40px;height:56px;border-left:1.5px solid var(--mut);opacity:.6;transform:rotate(var(--tilt,0deg));transform-origin:bottom}
-.tag::before{content:"";position:absolute;left:50%;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--tag2)}
-.pic{position:relative;margin:0 14px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;display:grid;place-items:center}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
-.ph{width:100%;height:100%;display:grid;place-items:center;padding:12px;text-align:center;font-weight:850;font-stretch:125%;font-size:clamp(22px,3vw,30px);line-height:1;color:var(--blue);background:repeating-linear-gradient(-45deg,transparent 0 9px,color-mix(in srgb,var(--blue) 8%,transparent) 9px 10px);overflow-wrap:anywhere}
-.tb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.shop{font-size:13px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
-.shop b{font-weight:650;color:var(--ink)}
-.tag h3{font-size:19px;font-weight:750;font-stretch:100%;line-height:1.2}
-.tag .ds{font-size:14px;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.prow{margin-top:auto;padding-top:8px;display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1.5px dashed var(--tag2)}
-.price{font-size:26px;font-weight:850;font-stretch:112%;line-height:1}
-.was{font-size:14px;color:var(--mut);text-decoration:line-through;margin-left:6px;font-weight:400}
-.go{color:var(--ink);font-weight:650;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
-.prio{font-size:13px;font-weight:700;color:var(--blue)}
-:root[data-theme=dark] .prio{color:#9aa6ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .prio{color:#9aa6ff}}
-.stk{position:absolute;right:-6px;top:26%;width:62px;height:62px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-weight:850;font-size:15px;line-height:1;transform:rotate(-12deg);z-index:2;box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.stk small{display:block;font-size:10px;font-weight:600;margin-top:2px}
-.own{display:flex;gap:12px;font-size:14px}
-.smp{font-size:12px;border:1px solid var(--mut);border-radius:4px;padding:0 5px;color:var(--mut)}
-/* Listenansicht: Anhänger liegt quer, Loch links */
-.tags.list{grid-template-columns:1fr;gap:14px}
-.tags.list .hang::before{display:none}
-.tags.list .tag{flex-direction:row;padding:0 0 0 40px;clip-path:polygon(0 18%,26px 0,100% 0,100% 100%,26px 100%,0 82%)}
-.tags.list .tag::before{left:18px;top:50%;margin:-7px 0 0 -7px}
-.tags.list .pic{width:clamp(84px,16vw,140px);aspect-ratio:1;margin:12px 0;flex:none}
-.tags.list .tb{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 18px}
-.tags.list .tb>.txt{flex:1 1 260px}
-.tags.list .prow{margin:0;border:0;padding:0;flex:0 0 auto}
-.tags.list .stk{right:auto;left:clamp(100px,17vw,160px);top:-8px;width:52px;height:52px;font-size:13px}
-.empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:14px;padding:40px 24px;text-align:center;color:var(--mut)}
-.empty h2{color:var(--ink);font-size:26px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:56px 32px;padding:40px 0 88px;list-style:none;margin:0}
+.card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border-radius:10px}
+.pic{position:relative;aspect-ratio:4/3;background:var(--pic);border-radius:10px;overflow:hidden;margin-bottom:14px;transition:background .3s}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s ease}
+a.card:hover .pic img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.heart .pic{background:var(--tint)}
+.lbl{font-size:13px;color:var(--coral);font-weight:500;display:flex;align-items:center;gap:6px}
+.lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h3{margin:0;font-size:17px;font-weight:500;line-height:1.3}
+.meta{font-size:14px;color:var(--mut)}
+.size{font-size:14px}
+.price{margin-top:6px;font-size:16px;font-weight:500}
+.price .was{color:var(--mut);text-decoration:line-through;font-weight:400;margin-left:8px;font-size:14px}
+.price.sale{color:var(--coral)}
+.ds{display:none;margin:4px 0 0;font-size:14px;color:var(--mut)}
+/* Liste */
+.grid.list{grid-template-columns:1fr;gap:0;padding-top:8px}
+.grid.list .card{display:grid;grid-template-columns:clamp(84px,14vw,140px) minmax(0,1fr) auto;column-gap:clamp(14px,3vw,32px);align-items:center;padding:18px 0;border-bottom:1px solid var(--line);border-radius:0}
+.grid.list .pic{grid-row:1/6;margin:0}
+.grid.list .price{grid-column:3;grid-row:1/6;margin:0;text-align:right}
+.grid.list .ds{display:block}
+.grid.list .lbl,.grid.list .meta,.grid.list h3,.grid.list .size,.grid.list .ds{grid-column:2}
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px;padding-top:28px}
+  .card h3{font-size:15px}
+  .meta,.size{font-size:13px}
+  .price{font-size:15px}
+  .grid.list .card{grid-template-columns:76px minmax(0,1fr);row-gap:2px}
+  .grid.list .price{grid-column:2;grid-row:auto;text-align:left;margin-top:4px}
+  .grid.list .ds{display:none}
+}
+.empty{grid-column:1/-1;color:var(--mut);padding:40px 0}
 </style>
-    <section class="tags" id="tags" aria-live="polite"></section>
+    <ul class="grid" id="grid" aria-live="polite"></ul>
   </div>
 </main>
 
 <style>
-#vTracker{padding:28px 0 72px}
-.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:26px}
-.sum div{border-top:3px solid var(--ink);padding-top:10px}
-.sum b{display:block;font-size:34px;font-weight:850;font-stretch:112%;line-height:1.05}
+#vTracker{padding:8px 0 88px}
+.sum{display:flex;flex-wrap:wrap;gap:16px 56px;padding:24px 0;border-top:1px solid var(--line)}
+.sum b{display:block;font-size:34px;font-weight:300;line-height:1.1}
 .sum span{font-size:14px;color:var(--mut)}
-.sum .hot{border-color:var(--red)}.sum .hot b{color:var(--red)}
-.tk-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.tk-head h2{font-size:30px}
-.trk{display:grid;gap:0;border-top:1.5px solid var(--line)}
-.tr{display:grid;grid-template-columns:56px minmax(0,1.6fr) minmax(120px,1.2fr) repeat(3,minmax(0,.8fr)) minmax(0,1fr);gap:10px 16px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--line)}
-.tr .th{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden;background:#fff}
-.tr .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.tr .th .ph{font-size:13px}
-.tr h3{font-size:16px;font-stretch:100%;font-weight:700}
-.cell small{display:block;font-size:12px;color:var(--mut)}
-.cell b{font-size:17px;font-weight:750}
-.spark{width:100%;height:44px;display:block}
-.st{font-size:14px;font-weight:650}
-.st.hot{color:var(--red)}
-.acts{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
-.acts .lnk{min-height:32px}
-.tr .det{grid-column:1/-1;background:var(--tag);border-radius:12px;padding:16px}
-.det svg{width:100%;height:200px;display:block}
-.det form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}
-.det label{font-size:13px;color:var(--mut);display:grid;gap:4px}
-.det .inp{width:140px}
-@media(max-width:820px){.tr{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr)}.tr .sp{grid-column:1/-1}.tr .hide{display:none}}
+.sum .hot b{color:var(--coral)}
+.tk h2{font-size:24px;font-weight:400;margin:28px 0 4px}
+.tr{display:grid;grid-template-columns:64px minmax(0,1.5fr) minmax(110px,1.2fr) repeat(3,minmax(0,.7fr));gap:8px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tr .th{position:relative;width:64px;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--pic)}
+.tr .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.tr h3{margin:0;font-size:15px;font-weight:500}
+.tr small{display:block;color:var(--mut);font-size:12px}
+.tr .v{font-weight:500}
+.tr .hot{color:var(--coral)}
+.spark{width:100%;height:36px;display:block}
+@media(max-width:760px){.tr{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr)}.tr .sp{grid-column:1/-1}.tr .hide{display:none}}
+.back{display:inline-block;margin-top:24px;font-size:15px}
 </style>
 <section id="vTracker" hidden>
-  <div class="wrap">
+  <div class="wrap tk">
     <div class="sum" id="sum"></div>
-    <div class="tk-head">
-      <div>
-        <h2>Preisverlauf</h2>
-        <p class="note" id="lastCheck">Noch nicht geprüft.</p>
-      </div>
-    </div>
-    <p class="note" id="tkStatus" role="status"></p>
-    <div class="trk" id="trk"></div>
-    <p class="note" style="margin-top:18px">Claude sucht die Preise jeden Morgen im Web und trägt sie hier ein. Maßgeblich ist der Preis im Shop.</p>
+    <h2>Preisverlauf</h2>
+    <p class="note" id="lastCheck"></p>
+    <div id="trk"></div>
+    <a class="back" href="#">Zurück zur Wunschliste</a>
   </div>
 </section>
 
-
-
 <style>
-footer{border-top:1.5px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mut)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:14px;color:var(--mut)}
 </style>
-<footer><div class="wrap"><span id="foot">Preise ohne Gewähr. Maßgeblich ist der Preis im Shop.</span><a href="#tracker" style="color:inherit">Preisverlauf</a></div></footer>
+<footer><div class="wrap">Preise ohne Gewähr, maßgeblich ist der Preis im Shop.</div></footer>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const eur=(n,c='EUR')=>{try{return new Intl.NumberFormat('de-DE',{style:'currency',currency:c||'EUR'}).format(n)}catch{return n.toFixed(2)+' €'}};
-const dt=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'});
+const eur=n=>{const whole=Math.abs(n-Math.round(n))<.005;try{return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:whole?0:2,maximumFractionDigits:whole?0:2}).format(n)}catch{return n+' €'}};
+const dt=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'long'});
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const imgName=n=>/^[\w-]+\.(jpg|png|webp|gif)$/.test(n||'')?n:'';
 
-let items=[],title='',view='grid',sort='mix',shopF='',route='liste',open=null;
-try{view=localStorage.getItem('wl.view')||'grid';sort=localStorage.getItem('wl.sort2')||'mix'}catch{}
+let items=[],title='',view='grid',sort='mix',route='liste';
+try{view=localStorage.getItem('wl.view')||'grid';sort=localStorage.getItem('wl.sort3')||'mix'}catch{}
 
 function stats(it){
   const h=(it.history||[]).filter(x=>typeof x.p==='number').sort((a,b)=>a.t-b.t);
   const cur=typeof it.price==='number'?it.price:(h.at(-1)?.p??null);
-  if(!h.length)return{h,cur,min:cur,max:cur,minT:null,drop:0,prev:null};
+  if(!h.length)return{h,cur,min:cur,max:cur,minT:null,prev:null};
   let min=h[0],max=h[0];for(const x of h){if(x.p<=min.p)min=x;if(x.p>max.p)max=x}
-  const prev=h.length>1?h.at(-2).p:null;
-  const drop=max.p&&cur!=null?Math.max(0,(max.p-cur)/max.p):0;
-  return{h,cur,min:min.p,minT:min.t,max:max.p,drop,prev};
+  return{h,cur,min:min.p,minT:min.t,max:max.p,prev:h.length>1?h.at(-2).p:null};
 }
+const hv=i=>{let h=7;for(const c of String(i.id))h=(h*31+c.charCodeAt(0))>>>0;return h};
 function sorted(){
-  const a=items.filter(i=>!shopF||(i.shop||'Eigener Wunsch')===shopF);
   const P=i=>stats(i).cur??Infinity;
-  const hv=i=>{let h=7;for(const c of String(i.id))h=(h*31+c.charCodeAt(0))>>>0;return h};
-  const f={mix:(x,y)=>(x.prio||2)-(y.prio||2)||hv(x)-hv(y),neu:(x,y)=>(y.added||0)-(x.added||0),prio:(x,y)=>(x.prio||2)-(y.prio||2)||(y.added||0)-(x.added||0),auf:(x,y)=>P(x)-P(y),ab:(x,y)=>(stats(y).cur??-1)-(stats(x).cur??-1),drop:(x,y)=>stats(y).drop-stats(x).drop}[sort]||((x,y)=>(y.added||0)-(x.added||0));
-  return a.sort(f);
+  const f={mix:(x,y)=>(x.prio||2)-(y.prio||2)||hv(x)-hv(y),neu:(x,y)=>(y.added||0)-(x.added||0),auf:(x,y)=>P(x)-P(y),ab:(x,y)=>(stats(y).cur??-1)-(stats(x).cur??-1)}[sort]||((x,y)=>0);
+  return [...items].sort(f);
 }
 function pic(it){
   const n=imgName(it.img);
-  if(n)return `<img src="images/${n}?v=${esc(it.imgv||2)}" alt="" loading="lazy">`;
-  return `<div class="ph" aria-hidden="true">${esc((it.title||'?').split(/\s+/).slice(0,2).join(' '))}</div>`;
+  return n?`<img src="images/${n}?v=${esc(it.imgv||3)}" alt="" loading="lazy">`:`<span class="ph">Kein Bild</span>`;
 }
-function renderTags(){
-  const el=$('#tags');el.className='tags'+(view==='list'?' list':'');
+function renderGrid(){
+  const el=$('#grid');el.className='grid'+(view==='list'?' list':'');
   const a=sorted();
-  if(!a.length){el.innerHTML=`<div class="empty"><h2>Hier hängt noch nichts</h2><p>Die Liste ist noch leer.</p></div>`;return}
-  el.innerHTML=a.map((it,i)=>{
-    const s=stats(it),u=safeUrl(it.url);
-    const dropPct=s.prev!=null&&s.cur!=null&&s.cur<s.prev?Math.round((1-s.cur/s.prev)*100):0;
-    return `<div class="hang" style="--tilt:${((i*37)%7-3)*.8}deg"><article class="tag">
-      ${dropPct>=3?`<div class="stk" aria-label="Preis um ${dropPct} Prozent gesunken">−${dropPct} %<small>gesenkt</small></div>`:''}
+  if(!a.length){el.innerHTML='<li class="empty">Die Liste ist noch leer.</li>';return}
+  el.innerHTML=a.map(it=>{
+    const s=stats(it),u=safeUrl(it.url),heart=it.prio==1;
+    const drop=s.prev!=null&&s.cur!=null&&s.cur<s.prev*.97;
+    const tag=u?'a':'div',href=u?` href="${esc(u)}" target="_blank" rel="noopener noreferrer"`:'';
+    const meta=[it.shop,it.variant].filter(Boolean).map(esc).join(', ');
+    return `<li><${tag} class="card${heart?' heart':''}"${href}>
       <div class="pic">${pic(it)}</div>
-      <div class="tb"><div class="txt">
-        <div class="shop"><b>${esc(it.shop||'Eigener Wunsch')}</b>${it.variant?`<span>${esc(it.variant)}</span>`:''}</div>
-        <h3>${esc(it.title)}</h3>
-        ${it.prio==1?`<div class="prio">Herzenswunsch</div>`:''}
-        ${it.desc?`<p class="ds">${esc(it.desc)}</p>`:''}
-        </div>
-        <div class="prow">
-          <span class="price num">${s.cur!=null?eur(s.cur,it.currency):'<span style="font-size:16px;font-weight:600">Preis offen</span>'}${dropPct>=3?`<span class="was num">${eur(s.prev,it.currency)}</span>`:''}</span>
-          ${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:''}
-        </div>
-      </div>
-    </article></div>`}).join('');
-}
-function renderShops(){
-  const set=[...new Set(items.map(i=>i.shop||'Eigener Wunsch'))].sort();
-  if(shopF&&!set.includes(shopF))shopF='';
-  $('#shops').innerHTML=set.length>1?['',...set].map(s=>`<button class="chip" aria-pressed="${s===shopF}" data-shop="${esc(s)}">${s?esc(s):'Alle Shops'}</button>`).join(''):'';
+      ${heart?'<span class="lbl">Herzenswunsch</span>':''}
+      <h3>${esc(it.title)}</h3>
+      ${meta?`<span class="meta">${meta}</span>`:''}
+      ${it.size?`<span class="size">Größe ${esc(it.size)}</span>`:''}
+      ${it.desc?`<p class="ds">${esc(it.desc)}</p>`:''}
+      <span class="price num${drop?' sale':''}">${s.cur!=null?eur(s.cur):'Preis offen'}${drop?`<span class="was">${eur(s.prev)}</span>`:''}</span>
+    </${tag}></li>`}).join('');
 }
 function renderHead(){
   const t=title||'Wunschliste';$('#ttl').textContent=t;document.title=t;
   const n=items.length,last=Math.max(0,...items.map(i=>i.added||0));
-  $('#sub').textContent=n?`${n} ${n===1?'Wunsch':'Wünsche'}, zuletzt ergänzt am ${dt(last)}`:'Noch leer';
+  $('#sub').textContent=n?`${n} ${n===1?'Wunsch':'Wünsche'}, zuletzt ergänzt am ${dt(last)}.`:'';
 }
-function spark(h,w,hgt,big){
-  if(h.length<2)return `<text x="0" y="${hgt/2+5}" font-size="12" fill="currentColor" opacity=".6">${h.length?'erst ein Messpunkt':'keine Daten'}</text>`;
-  const t0=h[0].t,t1=h.at(-1).t||t0+1,ps=h.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps),pad=big?28:4,top=big?14:4,bot=big?26:4;
-  const X=t=>pad+(t-t0)/Math.max(1,t1-t0)*(w-pad*2),Y=p=>top+(hi===lo?.5:(hi-p)/(hi-lo))*(hgt-top-bot);
-  const d=h.map((x,i)=>(i?'L':'M')+X(x.t).toFixed(1)+' '+Y(x.p).toFixed(1)).join('');
+
+/* Preisverlauf (nicht verlinkt, unter #tracker) */
+function spark(h,w,hg){
+  if(h.length<2)return `<text x="0" y="${hg/2+4}" font-size="12" fill="currentColor" opacity=".5">erst ein Messpunkt</text>`;
+  const t0=h[0].t,t1=h.at(-1).t,ps=h.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps);
+  const X=t=>3+(t-t0)/Math.max(1,t1-t0)*(w-6),Y=p=>3+(hi===lo?.5:(hi-p)/(hi-lo))*(hg-6);
   const mi=h.reduce((a,b)=>b.p<=a.p?b:a);
-  let out=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="${big?2.5:2}" stroke-linejoin="round"/><circle cx="${X(mi.t)}" cy="${Y(mi.p)}" r="${big?5:3.5}" fill="var(--red)"/>`;
-  if(big){
-    out+=h.map(x=>`<circle cx="${X(x.t)}" cy="${Y(x.p)}" r="2.5" fill="var(--blue)"/>`).join('');
-    out+=`<text x="${X(mi.t)}" y="${Y(mi.p)+18}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">${esc(eur(mi.p))}</text>`;
-    out+=`<text x="${pad}" y="${hgt-4}" font-size="12" fill="currentColor" opacity=".7">${esc(dt(t0))}</text><text x="${w-pad}" y="${hgt-4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${esc(dt(t1))}</text>`;
-    out+=`<text x="${pad}" y="11" font-size="12" fill="currentColor" opacity=".7">Höchster Preis ${esc(eur(hi))}</text>`;
-  }
-  return out;
+  return `<path d="${h.map((x,i)=>(i?'L':'M')+X(x.t).toFixed(1)+' '+Y(x.p).toFixed(1)).join('')}" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="${X(mi.t)}" cy="${Y(mi.p)}" r="3" fill="var(--coral)"/>`;
 }
 function verdict(it,s){
   if(s.cur==null)return['Preis unbekannt',''];
   if(it.target!=null&&s.cur<=it.target)return['Wunschpreis erreicht','hot'];
-  if(s.h.length>1&&s.cur<=s.min)return['Jetzt am Tiefstpreis','hot'];
-  if(s.min&&s.cur>s.min)return[`${Math.round((s.cur/s.min-1)*100)} % über Tiefstpreis`,''];
-  return['Noch zu wenig Verlauf',''];
+  if(s.h.length>1&&s.cur<=s.min)return['Tiefstpreis','hot'];
+  if(s.h.length>1&&s.min&&s.cur>s.min)return[`${Math.round((s.cur/s.min-1)*100)} % über Tiefstpreis`,''];
+  return['Noch kein Verlauf',''];
 }
 function renderTracker(){
-  const tr=items.filter(i=>i.url||(i.history||[]).length);
-  const hot=tr.filter(i=>verdict(i,stats(i))[1]==='hot');
+  const tr=items.filter(i=>i.url);
+  const withHist=tr.some(i=>stats(i).h.length>1);
+  const hot=tr.filter(i=>verdict(i,stats(i))[1]==='hot').length;
   const saving=tr.reduce((a,i)=>{const s=stats(i);return a+(s.max&&s.cur!=null?s.max-s.cur:0)},0);
-  const total=items.reduce((a,i)=>a+(stats(i).cur||0),0);
-  $('#sum').innerHTML=`<div class="hot"><b class="num">${hot.length}</b><span>${hot.length===1?'Wunsch ist':'Wünsche sind'} gerade günstig</span></div>
-    <div><b class="num">${eur(saving)}</b><span>unter den bisher höchsten Preisen</span></div>
-    <div><b class="num">${eur(total)}</b><span>kostet die ganze Liste aktuell</span></div>`;
+  $('#sum').hidden=!withHist;
+  $('#sum').innerHTML=`<div class="hot"><b class="num">${hot}</b><span>gerade günstig</span></div><div><b class="num">${eur(saving)}</b><span>unter den bisher höchsten Preisen</span></div>`;
   const lc=Math.max(0,...items.map(i=>i.checked||0));
-  $('#lastCheck').textContent=lc?`Zuletzt geprüft am ${dt(lc)} um ${new Date(lc).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr.`:'Noch nicht geprüft.';
-  const order=[...tr].sort((a,b)=>(verdict(b,stats(b))[1]==='hot')-(verdict(a,stats(a))[1]==='hot')||stats(b).drop-stats(a).drop);
-  $('#trk').innerHTML=order.length?order.map(it=>{
-    const s=stats(it),[v,c]=verdict(it,s),u=safeUrl(it.url);
-    return `<div class="tr">
-      <div class="th">${pic(it)}</div>
-      <div><h3>${esc(it.title)}</h3><div class="shop"><b>${esc(it.shop||'')}</b></div></div>
-      <div class="sp"><svg class="spark" data-sp="${esc(it.id)}" role="img" aria-label="Preisverlauf"></svg></div>
-      <div class="cell"><small>Aktuell</small><b class="num">${s.cur!=null?eur(s.cur):'–'}</b></div>
-      <div class="cell hide"><small>Tiefstpreis</small><b class="num">${s.min!=null?eur(s.min):'–'}</b>${s.minT?`<small>${esc(dt(s.minT))}</small>`:''}</div>
-      <div class="cell hide"><small>Wunschpreis</small><b class="num">${it.target!=null?eur(it.target):'–'}</b></div>
-      <div><div class="st ${c}">${esc(v)}</div><div class="acts"><button class="lnk" data-open="${esc(it.id)}" aria-expanded="${open===it.id}">${open===it.id?'Schließen':'Verlauf'}</button>${u?`<a class="go" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:''}</div></div>
-      ${open===it.id?`<div class="det"><svg data-big="${esc(it.id)}" role="img" aria-label="Preisverlauf groß"></svg></div>`:''}
-    </div>`}).join(''):`<div class="empty" style="margin-top:16px"><h2>Nichts zu verfolgen</h2><p>Der Verlauf zeigt alle Wünsche mit Shop-Link.</p></div>`;
+  $('#lastCheck').textContent=(lc?`Zuletzt geprüft am ${dt(lc)} um ${new Date(lc).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})} Uhr. `:'')+(withHist?'':'Der Verlauf füllt sich mit der täglichen Prüfung.');
+  const order=[...tr].sort((a,b)=>(verdict(b,stats(b))[1]==='hot')-(verdict(a,stats(a))[1]==='hot')||(a.title>b.title?1:-1));
+  $('#trk').innerHTML=order.map(it=>{const s=stats(it),[v,c]=verdict(it,s);return `<div class="tr">
+    <div class="th">${pic(it)}</div>
+    <div><h3>${esc(it.title)}</h3><small>${esc(it.shop||'')}</small></div>
+    <div class="sp"><svg class="spark" data-sp="${esc(it.id)}" role="img" aria-label="Preisverlauf"></svg></div>
+    <div><small>Aktuell</small><span class="v num">${s.cur!=null?eur(s.cur):'–'}</span></div>
+    <div class="hide"><small>Tiefstpreis</small><span class="num">${s.min!=null?eur(s.min):'–'}</span></div>
+    <div><small>Stand</small><span class="${c}">${esc(v)}</span></div></div>`}).join('');
   drawSparks();
 }
 const ro=new ResizeObserver(()=>drawSparks());
-function drawSparks(){
-  document.querySelectorAll('svg[data-sp],svg[data-big]').forEach(svg=>{
-    const it=items.find(i=>i.id===(svg.dataset.sp||svg.dataset.big));if(!it)return;
-    const w=svg.clientWidth||160,big=!!svg.dataset.big,h=big?200:44;
-    svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=spark(stats(it).h,w,h,big);
-    if(!svg._o){svg._o=1;ro.observe(svg)}
-  });
-}
+function drawSparks(){document.querySelectorAll('svg[data-sp]').forEach(svg=>{const it=items.find(i=>i.id===svg.dataset.sp);if(!it)return;const w=svg.clientWidth||120;svg.setAttribute('viewBox',`0 0 ${w} 36`);svg.innerHTML=spark(stats(it).h,w,36);if(!svg._o){svg._o=1;ro.observe(svg)}})}
+
 function render(){
   renderHead();
   const tk=route==='tracker';
-  $('#vListe').hidden=tk;$('#vTracker').hidden=!tk;$('#tabs').hidden=!tk;$('#hd').classList.toggle('has-tabs',tk);
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===(tk?'tracker':'liste')));
-  if(tk)renderTracker();else{renderShops();renderTags()}
+  $('#vListe').hidden=tk;$('#vTracker').hidden=!tk;
+  if(tk)renderTracker();else renderGrid();
   $('#sort').value=sort;$('#vGrid').setAttribute('aria-pressed',view==='grid');$('#vList').setAttribute('aria-pressed',view==='list');
 }
-document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-shop],[data-open]');if(!t)return;
-  if('shop' in t.dataset){shopF=t.dataset.shop;render()}
-  else{open=open===t.dataset.open?null:t.dataset.open;renderTracker()}
-});
-$('#sort').onchange=e=>{sort=e.target.value;try{localStorage.setItem('wl.sort2',sort)}catch{};renderTags()};
+$('#sort').onchange=e=>{sort=e.target.value;try{localStorage.setItem('wl.sort3',sort)}catch{};renderGrid()};
 $('#vGrid').onclick=()=>{view='grid';try{localStorage.setItem('wl.view',view)}catch{};render()};
 $('#vList').onclick=()=>{view='list';try{localStorage.setItem('wl.view',view)}catch{};render()};
-function onHash(){route=location.hash==='#tracker'?'tracker':'liste';render();if(route==='tracker')scrollTo(0,0)}
+function onHash(){route=location.hash==='#tracker'?'tracker':'liste';render();scrollTo(0,0)}
 window.addEventListener('hashchange',onHash);
 (async()=>{
   try{const r=await fetch('data/items.json',{cache:'no-cache'});const d=await r.json();items=Array.isArray(d.items)?d.items:[];title=d.title||''}

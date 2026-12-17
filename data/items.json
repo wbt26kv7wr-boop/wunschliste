@@ -7,7 +7,7 @@
       "url": "https://www.olend.net/collections/shoulder-bags/products/brooklyn-bag",
       "shop": "Olend",
       "variant": "Black",
-      "desc": "Schultertasche aus wasserabweisendem veganem Leder, 39 × 24 × 18 cm, Platz für Laptops bis 14 Zoll.",
+      "desc": "Schultertasche aus veganem Leder, passt ein 14-Zoll-Laptop.",
       "img": "olend-brooklyn.jpg",
       "prio": 1,
       "price": 120.0,
@@ -21,7 +21,8 @@
           "p": 120.0,
           "src": "https://www.olend.net/products/brooklyn-bag"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "adidas-dropset",
@@ -29,7 +30,7 @@
       "url": "https://www.zalando.de/adidas-performance-dropset-base-training-shoes-trainingsschuh-core-blackonixsolar-turbo-ad542a5ic-q12.html",
       "shop": "Zalando",
       "variant": "core black / onix / solar turbo",
-      "desc": "Flacher, stabiler Trainingsschuh für Fitness und Krafttraining, herausnehmbare gepolsterte Innensohle.",
+      "desc": "Flacher Trainingsschuh fürs Krafttraining.",
       "img": "adidas-dropset.jpg",
       "prio": 2,
       "price": 51.95,
@@ -43,7 +44,9 @@
           "p": 51.95,
           "src": "https://www.zalando.de/adidas-performance-dropset-base-training-shoes-trainingsschuh-core-blackonixsolar-turbo-ad542a5ic-q12.html"
         }
-      ]
+      ],
+      "size": "42",
+      "imgv": 3
     },
     {
       "id": "tnf-rino",
@@ -51,7 +54,7 @@
       "url": "https://www.zalando.de/the-north-face-rino-glove-unisex-fingerhandschuh-black-th354a00h-q12.html",
       "shop": "Zalando",
       "variant": "Schwarz",
-      "desc": "Warmer Fingerhandschuh aus Stretch-Fleece mit Touchscreen-Fingerspitzen.",
+      "desc": "Warme Stretch-Handschuhe, touchscreenfähig.",
       "img": "tnf-rino.jpg",
       "prio": 2,
       "price": 29.95,
@@ -65,7 +68,9 @@
           "p": 29.95,
           "src": "https://www.zalando.de/the-north-face-rino-glove-unisex-fingerhandschuh-black-th354a00h-q12.html"
         }
-      ]
+      ],
+      "size": "M (8–9)",
+      "imgv": 3
     },
     {
       "id": "vertere-jacke",
@@ -73,7 +78,7 @@
       "url": "https://www.zalando.de/vertere-berlin-kunstlederjacke-black-ven21005y-q11.html",
       "shop": "Zalando",
       "variant": "Schwarz",
-      "desc": "Unisex-Jacke aus Kunstleder mit Umlegekragen und Reißverschluss, Loose Fit.",
+      "desc": "Kunstlederjacke mit Umlegekragen, Loose Fit.",
       "img": "vertere-jacke.jpg",
       "prio": 1,
       "price": 170.0,
@@ -87,7 +92,9 @@
           "p": 170.0,
           "src": "https://www.zalando.de/vertere-berlin-kunstlederjacke-black-ven21005y-q11.html"
         }
-      ]
+      ],
+      "size": "M/L",
+      "imgv": 3
     },
     {
       "id": "evenodd-cap",
@@ -95,7 +102,7 @@
       "url": "https://www.zalando.de/evenandodd-cap-dark-red-ev451b0ac-g11.html",
       "shop": "Zalando",
       "variant": "Dark red",
-      "desc": "Baseballkappe aus Baumwoll-Denim mit Stickerei, verstellbar.",
+      "desc": "Baseballkappe aus Baumwoll-Denim.",
       "img": "evenodd-cap.jpg",
       "prio": 2,
       "price": 9.79,
@@ -109,7 +116,8 @@
           "p": 9.79,
           "src": "https://www.zalando.de/evenandodd-cap-dark-red-ev451b0ac-g11.html"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "casio-uhr",
@@ -117,7 +125,7 @@
       "url": "https://www.zalando.de/casio-uhr-browngold-coloured-c1551m025-a11.html",
       "shop": "Zalando",
       "variant": "Braun / Gold",
-      "desc": "Eckige Quarzuhr mit Messinggehäuse, Mineralglas und braunem Lederarmband.",
+      "desc": "Eckige Quarzuhr mit braunem Lederarmband.",
       "img": "casio-uhr.jpg",
       "prio": 2,
       "price": 47.95,
@@ -131,7 +139,8 @@
           "p": 47.95,
           "src": "https://www.zalando.de/casio-uhr-browngold-coloured-c1551m025-a11.html"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "weekday-hemd",
@@ -139,7 +148,7 @@
       "url": "https://www.zalando.de/weekday-loose-hemd-beige-dusty-light-web22d050-b11.html",
       "shop": "Zalando",
       "variant": "Beige dusty light",
-      "desc": "Kariertes Langarmhemd aus Baumwolle, Loose Fit.",
+      "desc": "Kariertes Baumwollhemd, Loose Fit.",
       "img": "weekday-hemd.jpg",
       "prio": 2,
       "price": 34.5,
@@ -153,7 +162,9 @@
           "p": 34.5,
           "src": "https://www.zalando.de/weekday-loose-hemd-beige-dusty-light-web22d050-b11.html"
         }
-      ]
+      ],
+      "size": "M",
+      "imgv": 3
     },
     {
       "id": "casio-gruen",
@@ -161,7 +172,7 @@
       "url": "https://www.zalando.de/casio-unisex-uhr-green-c1554m04y-d11.html",
       "shop": "Zalando",
       "variant": "Grün / Edelstahl",
-      "desc": "Analoge Quarzuhr mit Datumsanzeige, Edelstahlgehäuse und -armband, wasserdicht bis 5 ATM.",
+      "desc": "Quarzuhr mit Datum, Edelstahlarmband.",
       "img": "casio-gruen.jpg",
       "prio": 2,
       "price": 67.95,
@@ -175,7 +186,8 @@
           "p": 67.95,
           "src": "https://www.zalando.de/casio-unisex-uhr-green-c1554m04y-d11.html"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "oakley-masseter",
@@ -183,7 +195,7 @@
       "url": "https://www.zalando.de/oakley-masseter-unisex-sonnenbrille-matte-black-oa344e0e6-q12.html",
       "shop": "Zalando",
       "variant": "Matte black, graue Gläser",
-      "desc": "Sportliche Sonnenbrille mit dunkler Tönung (Kategorie 3) und UV-Schutz.",
+      "desc": "Sportliche Sonnenbrille, graue Gläser.",
       "img": "oakley-masseter.jpg",
       "prio": 2,
       "price": 129.95,
@@ -197,7 +209,8 @@
           "p": 129.95,
           "src": "https://www.zalando.de/oakley-masseter-unisex-sonnenbrille-matte-black-oa344e0e6-q12.html"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "ricoh-gr4-hdf",
@@ -205,7 +218,7 @@
       "url": "https://www.amazon.de/dp/B0G881XZDK?th=1",
       "shop": "Amazon",
       "variant": "Schwarz",
-      "desc": "Kompaktkamera mit APS-C-Sensor, 28-mm-Objektiv und zuschaltbarem Highlight-Diffusion-Filter.",
+      "desc": "Kompaktkamera, APS-C, 28 mm, mit Diffusionsfilter.",
       "img": "ricoh-gr4-hdf.jpg",
       "prio": 2,
       "price": 1549.99,
@@ -219,7 +232,8 @@
           "p": 1549.99,
           "src": "https://ricohgr.eu/products/ricoh-gr-iv-hdf"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "fruit-fly",
@@ -227,7 +241,7 @@
       "url": "https://www.amazon.de/dp/1836432399",
       "shop": "Amazon",
       "variant": "Taschenbuch, Englisch",
-      "desc": "Roman über eine Autorin mit Schreibblockade, die sich in das Leben eines jungen Mannes drängt.",
+      "desc": "Roman, englische Taschenbuchausgabe.",
       "img": "fruit-fly.jpg",
       "prio": 2,
       "price": 18.75,
@@ -241,7 +255,8 @@
           "p": 18.75,
           "src": "https://www.vibesandscribes.ie/products/fruit-fly-by-josh-silver.html"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "sony-mdr-3r",
@@ -249,7 +264,7 @@
       "url": "https://www.sony.de/headphones/products/mdr-3r?sku=mdr3rs.ce7",
       "shop": "Sony",
       "variant": "Silber",
-      "desc": "Neuauflage des Walkman-Kopfhörers von 1979 mit USB-C und Mikrofon, 38 g leicht.",
+      "desc": "Neuauflage des Walkman-Kopfhörers von 1979, USB-C.",
       "img": "sony-mdr-3r.jpg",
       "prio": 2,
       "price": 59.99,
@@ -263,15 +278,16 @@
           "p": 59.99,
           "src": "websuche"
         }
-      ]
+      ],
+      "imgv": 3
     },
     {
       "id": "niu-nqi-sport",
       "title": "NIU NQi Sport E-Roller",
       "url": "https://global.niu.com/de/product/NQi-Sport",
       "shop": "NIU",
-      "variant": "Mattschwarz, MY26",
-      "desc": "Elektroroller bis 45 km/h (Klasse AM), 60–65 km Reichweite mit einem Akku, optional ein zweiter für bis zu 130 km.",
+      "variant": "Mattschwarz",
+      "desc": "E-Roller bis 45 km/h, 60–65 km Reichweite.",
       "img": "niu-nqi-sport.jpg",
       "prio": 2,
       "price": 1999.0,
@@ -285,7 +301,31 @@
           "p": 1999.0,
           "src": "https://global.niu.com/de/product/NQi-Sport"
         }
-      ]
+      ],
+      "imgv": 3
+    },
+    {
+      "id": "timex-falcon-eye",
+      "title": "Timex Q Falcon Eye",
+      "url": "https://www.zalando.de/timex-brown-dial-uhr-stainless-steel-tx152m0ky-d11.html",
+      "shop": "Zalando",
+      "variant": "Braunes Zifferblatt, Edelstahl",
+      "desc": "Quarzuhr mit Wochentag und Datum, 38 mm.",
+      "img": "timex-falcon-eye.jpg",
+      "prio": 1,
+      "price": 183.95,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797513381967,
+      "checked": 1797513381967,
+      "history": [
+        {
+          "t": 1797513381967,
+          "p": 183.95,
+          "src": "https://www.zalando.de/timex-brown-dial-uhr-stainless-steel-tx152m0ky-d11.html"
+        }
+      ],
+      "imgv": 3
     }
   ]
 }
