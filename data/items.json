@@ -259,29 +259,6 @@
       "imgv": 3
     },
     {
-      "id": "sony-mdr-3r",
-      "title": "Sony MDR-3R Kopfhörer",
-      "url": "https://www.sony.de/headphones/products/mdr-3r?sku=mdr3rs.ce7",
-      "shop": "Sony",
-      "variant": "Silber",
-      "desc": "Neuauflage des Walkman-Kopfhörers von 1979, USB-C.",
-      "img": "sony-mdr-3r.jpg",
-      "prio": 2,
-      "price": 59.99,
-      "target": null,
-      "currency": "EUR",
-      "added": 1797511872063,
-      "checked": 1797511872063,
-      "history": [
-        {
-          "t": 1797511872063,
-          "p": 59.99,
-          "src": "websuche"
-        }
-      ],
-      "imgv": 3
-    },
-    {
       "id": "niu-nqi-sport",
       "title": "NIU NQi Sport E-Roller",
       "url": "https://global.niu.com/de/product/NQi-Sport",
