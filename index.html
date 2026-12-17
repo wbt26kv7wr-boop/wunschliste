@@ -173,7 +173,6 @@ function renderGrid(){
     const meta=[it.shop,it.variant].filter(Boolean).map(esc).join(', ');
     return `<li><${tag} class="card${heart?' heart':''}"${href}>
       <div class="pic">${pic(it)}</div>
-      ${heart?'<span class="lbl">Herzenswunsch</span>':''}
       <h3>${esc(it.title)}</h3>
       ${meta?`<span class="meta">${meta}</span>`:''}
       ${it.size?`<span class="size">Größe ${esc(it.size)}</span>`:''}
