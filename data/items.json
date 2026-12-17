@@ -198,6 +198,72 @@
           "src": "https://www.zalando.de/oakley-masseter-unisex-sonnenbrille-matte-black-oa344e0e6-q12.html"
         }
       ]
+    },
+    {
+      "id": "ricoh-gr4-hdf",
+      "title": "Ricoh GR IV HDF",
+      "url": "https://www.amazon.de/dp/B0HN4NF168",
+      "shop": "Amazon",
+      "variant": "Schwarz",
+      "desc": "Kompaktkamera mit APS-C-Sensor, 28-mm-Objektiv und zuschaltbarem Highlight-Diffusion-Filter.",
+      "img": "ricoh-gr4-hdf.jpg",
+      "prio": 2,
+      "price": 1549.99,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511872061,
+      "checked": 1797511872061,
+      "history": [
+        {
+          "t": 1797511872061,
+          "p": 1549.99,
+          "src": "https://ricohgr.eu/products/ricoh-gr-iv-hdf"
+        }
+      ]
+    },
+    {
+      "id": "fruit-fly",
+      "title": "Josh Silver: Fruit Fly",
+      "url": "https://www.amazon.de/dp/1836432399",
+      "shop": "Amazon",
+      "variant": "Taschenbuch, Englisch",
+      "desc": "Roman über eine Autorin mit Schreibblockade, die sich in das Leben eines jungen Mannes drängt.",
+      "img": "fruit-fly.jpg",
+      "prio": 2,
+      "price": 18.75,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511872062,
+      "checked": 1797511872062,
+      "history": [
+        {
+          "t": 1797511872062,
+          "p": 18.75,
+          "src": "https://www.vibesandscribes.ie/products/fruit-fly-by-josh-silver.html"
+        }
+      ]
+    },
+    {
+      "id": "sony-mdr-3r",
+      "title": "Sony MDR-3R Kopfhörer",
+      "url": "https://www.amazon.de/dp/B0G881XZDK",
+      "shop": "Amazon",
+      "variant": "Silber",
+      "desc": "Neuauflage des Walkman-Kopfhörers von 1979 mit USB-C und Mikrofon, 38 g leicht.",
+      "img": "sony-mdr-3r.jpg",
+      "prio": 2,
+      "price": 59.99,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797511872063,
+      "checked": 1797511872063,
+      "history": [
+        {
+          "t": 1797511872063,
+          "p": 59.99,
+          "src": "websuche"
+        }
+      ]
     }
   ]
 }
