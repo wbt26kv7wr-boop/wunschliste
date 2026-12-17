@@ -264,6 +264,28 @@
           "src": "websuche"
         }
       ]
+    },
+    {
+      "id": "niu-nqi-sport",
+      "title": "NIU NQi Sport E-Roller",
+      "url": "https://global.niu.com/de/product/NQi-Sport",
+      "shop": "NIU",
+      "variant": "Mattschwarz, MY26",
+      "desc": "Elektroroller bis 45 km/h (Klasse AM), 60–65 km Reichweite mit einem Akku, optional ein zweiter für bis zu 130 km.",
+      "img": "niu-nqi-sport.jpg",
+      "prio": 2,
+      "price": 1999.0,
+      "target": null,
+      "currency": "EUR",
+      "added": 1797512291815,
+      "checked": 1797512291815,
+      "history": [
+        {
+          "t": 1797512291815,
+          "p": 1999.0,
+          "src": "https://global.niu.com/de/product/NQi-Sport"
+        }
+      ]
     }
   ]
 }
