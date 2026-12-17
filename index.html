@@ -217,7 +217,7 @@ function sorted(){
 }
 function pic(it){
   const n=imgName(it.img);
-  if(n)return `<img src="images/${n}" alt="" loading="lazy">`;
+  if(n)return `<img src="images/${n}?v=${esc(it.imgv||2)}" alt="" loading="lazy">`;
   return `<div class="ph" aria-hidden="true">${esc((it.title||'?').split(/\s+/).slice(0,2).join(' '))}</div>`;
 }
 function renderTags(){
