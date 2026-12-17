@@ -79,6 +79,7 @@ select,.inp{min-height:44px;font-size:16px;border:1.5px solid var(--line);border
       <div class="grp">
         <label for="sort">Sortieren</label>
         <select id="sort">
+          <option value="mix">Empfohlen</option>
           <option value="neu">Zuletzt hinzugefügt</option>
           <option value="prio">Wichtigste zuerst</option>
           <option value="auf">Preis aufsteigend</option>
@@ -197,8 +198,8 @@ const dt=t=>new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'short',
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const imgName=n=>/^[\w-]+\.(jpg|png|webp|gif)$/.test(n||'')?n:'';
 
-let items=[],title='',view='grid',sort='neu',shopF='',route='liste',open=null;
-try{view=localStorage.getItem('wl.view')||'grid';sort=localStorage.getItem('wl.sort')||'neu'}catch{}
+let items=[],title='',view='grid',sort='mix',shopF='',route='liste',open=null;
+try{view=localStorage.getItem('wl.view')||'grid';sort=localStorage.getItem('wl.sort2')||'mix'}catch{}
 
 function stats(it){
   const h=(it.history||[]).filter(x=>typeof x.p==='number').sort((a,b)=>a.t-b.t);
@@ -212,7 +213,8 @@ function stats(it){
 function sorted(){
   const a=items.filter(i=>!shopF||(i.shop||'Eigener Wunsch')===shopF);
   const P=i=>stats(i).cur??Infinity;
-  const f={neu:(x,y)=>(y.added||0)-(x.added||0),prio:(x,y)=>(x.prio||2)-(y.prio||2)||(y.added||0)-(x.added||0),auf:(x,y)=>P(x)-P(y),ab:(x,y)=>(stats(y).cur??-1)-(stats(x).cur??-1),drop:(x,y)=>stats(y).drop-stats(x).drop}[sort]||((x,y)=>(y.added||0)-(x.added||0));
+  const hv=i=>{let h=7;for(const c of String(i.id))h=(h*31+c.charCodeAt(0))>>>0;return h};
+  const f={mix:(x,y)=>(x.prio||2)-(y.prio||2)||hv(x)-hv(y),neu:(x,y)=>(y.added||0)-(x.added||0),prio:(x,y)=>(x.prio||2)-(y.prio||2)||(y.added||0)-(x.added||0),auf:(x,y)=>P(x)-P(y),ab:(x,y)=>(stats(y).cur??-1)-(stats(x).cur??-1),drop:(x,y)=>stats(y).drop-stats(x).drop}[sort]||((x,y)=>(y.added||0)-(x.added||0));
   return a.sort(f);
 }
 function pic(it){
@@ -322,7 +324,7 @@ document.addEventListener('click',e=>{
   if('shop' in t.dataset){shopF=t.dataset.shop;render()}
   else{open=open===t.dataset.open?null:t.dataset.open;renderTracker()}
 });
-$('#sort').onchange=e=>{sort=e.target.value;try{localStorage.setItem('wl.sort',sort)}catch{};renderTags()};
+$('#sort').onchange=e=>{sort=e.target.value;try{localStorage.setItem('wl.sort2',sort)}catch{};renderTags()};
 $('#vGrid').onclick=()=>{view='grid';try{localStorage.setItem('wl.view',view)}catch{};render()};
 $('#vList').onclick=()=>{view='list';try{localStorage.setItem('wl.view',view)}catch{};render()};
 function onHash(){route=location.hash==='#tracker'?'tracker':'liste';render();if(route==='tracker')scrollTo(0,0)}
